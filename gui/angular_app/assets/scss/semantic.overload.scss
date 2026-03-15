@@ -1,0 +1,98 @@
+// out: ../css/semantic.overload.css
+
+//@sidebarTextColor: #2e2a2f;
+$sidebarTextColor: white;
+
+html body {
+  /*#menu_top.ui.inverted.menu {
+    border-radius: 0;
+    background-color: #2e2a2f;
+    margin: 0;
+  }*/
+  .ui.button {
+    &:hover {
+      cursor: pointer;
+      i.icon, span, svg, svg * {
+        cursor: pointer;
+      }
+    }
+  }
+
+  textarea, input:not([type='hidden']):not([type='submit']):not([type='button']):not([type='checkbox']):not([type='radio']) {
+    cursor: text;
+  }
+  input[type='checkbox'], input[type='radio'] {
+    cursor: pointer;
+  }
+
+  $widthSidebarLeft: 220px;
+
+  #sidebar_left {
+    width: $widthSidebarLeft;
+    height: 100%;
+    position: fixed;
+    padding-top: 34px;
+
+    //background-color: #09adff;
+    //background-color: rgba(43, 79, 216, 0.78);
+    background-color: rgba(0, 0, 0, 0.92);
+
+    h1 {
+      display: none;
+      font-size: 20px;
+      text-align: center;
+      color: $sidebarTextColor;
+      padding: 20px;
+      //text-shadow: 1px 1px 3px #d2d0d0;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    a {
+      color: $sidebarTextColor;
+    }
+
+    .ui.menu {
+      a {
+        padding-left: 65px;
+
+        &.active {
+            background: rgba(255, 255, 255, 0.11);
+        }
+      }
+
+      &.bottom {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background-color: transparent;
+
+        .dropdown.item {
+          margin-left: auto;
+          margin-right: auto;
+
+          &::before {
+            width:0;
+          }
+          &:hover, &.active {
+            background-color: transparent;
+          }
+
+          .menu.visible {
+            border-radius: .28571429rem;
+          }
+        }
+      }
+    }
+
+  }
+
+  #content_right_after_sidebar {
+    width: 100%;
+    height: 100%;
+    //margin-left: 240px;
+    padding-left: calc($widthSidebarLeft+20px);
+
+    h1 {
+      padding-bottom: 25px;
+    }
+  }
+}

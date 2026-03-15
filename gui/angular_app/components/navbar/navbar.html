@@ -1,0 +1,44 @@
+<div ng-controller="NavbarCtrl">
+    <nav class="ui inverted menu">
+        <div class="right menu">
+            <a href="#" ng-click="showFeedbackModal()"><i class="comments outline icon"></i>Feedback</a>
+        </div>
+    </nav>
+
+    <div class="ui modal" ng-class="{'only_for_little_window':$root.listUrlToTestSize === 1}">
+        <i class="close icon"></i>
+        <div class="header">
+            Send us your feedback or question
+        </div>
+        <div class="content">
+            <form name="formFeedback" id="formFeedback" novalidate ng-submit="doSubmit(formFeedback)">
+            <div class="ui form">
+                <div class="required field">
+                    <label>Your email</label>
+                    <input type="email" name="email" ng-model="email" placeholder="you@domain.com" required>
+                </div>
+                <div class="required field">
+                    <label>Your message</label>
+                    <textarea rows="2" ng-model="message" required></textarea>
+                </div>
+            </div>
+            </form>
+        </div>
+        <div class="actions">
+            <div class="ui black deny button">
+                Cancel
+            </div>
+            <button type="submit" class="ui positive right labeled icon button" form="formFeedback" ng-disabled="formFeedback.$invalid">
+                Send
+                <i class="checkmark icon"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="feedback_message_send" class="hide">
+        <div class="ui positive message" ng-click="doCloseMessage()">
+            <i class="close icon"></i>
+            <p>Message sent successfully.</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,237 @@
+<div class="ui grid">
+  <div class="sixteen wide column">
+    <h4 class="ui dividing header">Performance comparison testing</h4>
+  </div>
+</div>
+<form class="ui form" id="form_master" name="form" novalidate ng-submit="vm.submitForm(form.$valid)">
+  <div class="ui grid">
+    <div id="form_master_container" class="sixteen wide column">
+      <div class="field">
+        <label>Url 1</label>
+        <div class="fields">
+          <div class="four wide field first_label_url">
+            <input
+              type="text"
+              ng-model="vm.listUrlToTest[0].label"
+              placeholder="Test 1"
+              class="field_color_{{vm.listUrlToTest[0].color}}"
+              focus-me
+            />
+          </div>
+          <div class="twelve wide field" ng-class="{'error':vm.errors.url1}">
+            <input
+              type="url"
+              ng-model="vm.listUrlToTest[0].url"
+              placeholder="http://"
+              ng-model-options="{ allowInvalid: true, debounce: 250 }"
+              required
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="field" ng-if="vm.listUrlToTest[1]">
+        <label>Url 2</label>
+        <div class="fields">
+          <div class="four wide field">
+            <input
+              type="text"
+              ng-model="vm.listUrlToTest[1].label"
+              placeholder="Test 2"
+              class="field_color_{{vm.listUrlToTest[1].color}}"
+            />
+          </div>
+          <div class="twelve wide field" ng-class="{'error':vm.errors.url2}">
+            <input
+              type="url"
+              ng-model="vm.listUrlToTest[1].url"
+              placeholder="http://"
+              ng-model-options="{ allowInvalid: true, debounce: 250 }"
+              required
+            />
+          </div>
+          <button class="ui icon button" type="button" ng-click="vm.removeUrlToTest(1)">
+            <i class="minus icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="field" ng-if="vm.listUrlToTest[2]">
+        <label>Url 3</label>
+        <div class="fields">
+          <div class="four wide field">
+            <input
+              type="text"
+              ng-model="vm.listUrlToTest[2].label"
+              placeholder="Test 3"
+              class="field_color_{{vm.listUrlToTest[2].color}}"
+            />
+          </div>
+          <div class="twelve wide field" ng-class="{'error':vm.errors.url3}">
+            <input
+              type="url"
+              ng-model="vm.listUrlToTest[2].url"
+              placeholder="http://"
+              ng-model-options="{ allowInvalid: true, debounce: 250 }"
+              required
+            />
+          </div>
+          <button class="ui icon button" type="button" ng-click="vm.removeUrlToTest(2)">
+            <i class="minus icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="field" ng-if="vm.listUrlToTest[3]">
+        <label>Url 4</label>
+        <div class="fields">
+          <div class="four wide field">
+            <input
+              type="text"
+              ng-model="vm.listUrlToTest[3].label"
+              placeholder="Test 4"
+              class="field_color_{{vm.listUrlToTest[3].color}}"
+            />
+          </div>
+          <div class="twelve wide field" ng-class="{'error':vm.errors.url4}">
+            <input
+              type="url"
+              ng-model="vm.listUrlToTest[3].url"
+              placeholder="http://"
+              ng-model-options="{ allowInvalid: true, debounce: 250 }"
+              required
+            />
+          </div>
+          <button class="ui icon button" type="button" ng-click="vm.removeUrlToTest(3)">
+            <i class="minus icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="field" ng-if="vm.listUrlToTest[4]">
+        <label>Url 5</label>
+        <div class="fields">
+          <div class="four wide field">
+            <input
+              type="text"
+              ng-model="vm.listUrlToTest[4].label"
+              placeholder="Test 5"
+              class="field_color_{{vm.listUrlToTest[4].color}}"
+            />
+          </div>
+          <div class="twelve wide field" ng-class="{'error':vm.errors.url5}">
+            <input
+              type="url"
+              ng-model="vm.listUrlToTest[4].url"
+              placeholder="http://"
+              ng-model-options="{ allowInvalid: true, debounce: 250 }"
+              required
+            />
+          </div>
+          <button class="ui icon button" type="button" ng-click="vm.removeUrlToTest(4)">
+            <i class="minus icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <button
+        class="ui icon button"
+        type="button"
+        ng-click="vm.addUrlToTest()"
+        ng-if="vm.getRealArrayLength(vm.listUrlToTest)<3"
+      >
+        <i class="plus icon"></i>
+      </button>
+
+      <div class="ui segment">
+        <div class="field zone_controls">
+          <div class="fields">
+            <div class="four wide field">
+              <label>How many calls per url?</label>
+              <div id="nb_check" class="ui primary basic dropdown icon labeled button" ng-init="vm.loadDropdown()">
+                <i class="wait icon"></i>
+                <div class="text">{{vm.nbCheck}}</div>
+                <div class="menu">
+                  <div class="item" data-value="1">1</div>
+                  <div class="item" data-value="10">10</div>
+                  <div class="item" data-value="20">20</div>
+                  <div class="item" data-value="30">30</div>
+                  <div class="item" data-value="50">50</div>
+                  <div class="item" data-value="100">100</div>
+                  <div class="item" data-value="200">200</div>
+                </div>
+              </div>
+
+              <!--<select name="nb_check" ng-model="vm.nb_check" class="ui fluid normal dropdown" id="nb_check" ng-init="vm.loadDropdown()">
+                                <option value="">How many times?</option>
+                                <option value="1">1</option>
+                                <option value="10">10</option>
+                                <option value="20">20</option>
+                                <option value="30">30</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>-->
+            </div>
+            <div class="ten wide field checkbox_type_freq">
+              <label>Type of call</label>
+              <div class="tornado">
+                <div class="prefix" ng-class="{active:!vm.tornado}">One by one</div>
+                <div class="ui toggle checkbox">
+                  <input type="checkbox" ng-model="vm.tornado" />
+                  <label ng-class="{active:vm.tornado}">All at the same time</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="ui right labeled icon primary button" type="submit" ng-disabled="form.$invalid">
+        <i class="right arrow icon"></i> Start
+      </button>
+    </div>
+    <div class="sixteen wide column" ng-if="chartLabels">
+      <canvas
+        id="canvas_bar"
+        ng-if="chartLabels"
+        class="chart chart-bar"
+        chart-data="chartData"
+        chart-labels="chartLabels"
+        chart-series="chartSeries"
+        chart-options="chartOptions"
+      ></canvas>
+    </div>
+  </div>
+
+  <div class="ui inverted dimmer" ng-class="{'active':vm.working}">
+    <!--{{vm.working}}-->
+    <!--<div class="ui small text loader">Loading</div>-->
+
+    <div class="ui grid">
+      <div class="sixteen wide column">
+        <div class="ui progress teal" data-value="1">
+          <div class="bar">
+            <div class="progress"></div>
+          </div>
+          <!--<div class="label">Scanning</div>-->
+        </div>
+      </div>
+      <div class="sixteen wide column">
+        <button type="button" class="ui button" ng-click="vm.doCancel()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</form>
+
+<canvas
+  ng-if="vm.labels"
+  id="canvas_line"
+  class="chart chart-line"
+  chart-data="vm.data"
+  chart-labels="vm.labels"
+  chart-series="vm.series"
+  chart-options="vm.options"
+  chart-colors="vm.colors"
+  chart-dataset-override="datasetOverride"
+>
+</canvas>

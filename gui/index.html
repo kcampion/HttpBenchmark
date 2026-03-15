@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+
+<head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="initial-scale=1" />
+
+      <!-- bower:css -->
+      <!-- endbower -->
+
+      <link rel="stylesheet" type="text/css" href="angular_app/app/app.scss">
+
+      <link rel="stylesheet" type="text/css" href="bower_components/semantic/dist/components/menu.min.css">
+      <link rel="stylesheet" type="text/css" href="bower_components/semantic/dist/components/transition.min.css">
+      <link rel="stylesheet" type="text/css" href="bower_components/semantic/dist/components/dropdown.min.css">
+      <link rel="stylesheet" type="text/css" href="bower_components/semantic/dist/components/progress.min.css">
+      <link rel="stylesheet" type="text/css" href="bower_components/semantic/dist/components/modal.min.css">
+      <link rel="stylesheet" type="text/css" href="bower_components/semantic/dist/components/dimmer.min.css">
+
+      <title>Http Benchmark</title>
+</head>
+
+<body>
+      <div ui-view class="height-full"></div>
+
+      <!-- build:remove -->
+      <!-- Connect to server process -->
+      <script>
+            require('electron-connect').client.create();
+      </script>
+      <!-- endbuild -->
+
+      <!-- Inject jQuery into some namespaces. -->
+      <script>
+            window.$ = window.jQuery = require('./bower_components/jquery/dist/jquery.min.js');
+      </script>
+
+      <!-- bower:js -->
+      <!-- endbower -->
+
+      <script type="text/javascript" src="bower_components/semantic/dist/components/transition.min.js"></script>
+      <script type="text/javascript" src="bower_components/semantic/dist/components/dropdown.min.js"></script>
+      <script type="text/javascript" src="bower_components/semantic/dist/components/progress.min.js"></script>
+      <script type="text/javascript" src="bower_components/semantic/dist/components/modal.min.js"></script>
+      <script type="text/javascript" src="bower_components/semantic/dist/components/dimmer.min.js"></script>
+
+      <!-- injector:js -->
+      <!-- endinjector -->
+</body>
+
+</html>

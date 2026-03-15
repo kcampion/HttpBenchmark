@@ -1,0 +1,115 @@
+// out: ../../assets/css/app/dashboard.css
+
+#form_master {
+    max-width: 835px;
+    //height: 100%;
+
+    #form_master_container {
+        padding: 0;
+    }
+
+    .first_label_url {
+        width: 193px !important;
+    }
+
+    .field_color_pink {
+        background-color: #ff00bf;
+        color: white;
+
+        &::-webkit-input-placeholder { /* WebKit, Blink, Edge */
+            color: white;
+        }
+    }
+    .field_color_blue {
+        background-color: #005fff;
+        color: white;
+
+        &::-webkit-input-placeholder { /* WebKit, Blink, Edge */
+            color: white;
+        }
+    }
+    .field_color_orange {
+        background-color: #ff7d00;
+        color: white;
+
+        &::-webkit-input-placeholder { /* WebKit, Blink, Edge */
+            color: white;
+        }
+    }
+
+    .zone_controls {
+
+        #nb_check {
+            width: 140px;
+            margin-top: 5px;
+
+            &.ui.upward.dropdown.button:not(.pointing):not(.floating).active {
+                border-radius: .28571429rem;
+            }
+
+            i.icon {
+                background-color: inherit;
+            }
+        }
+
+        .field.checkbox_type_freq {
+            padding-left: 60px;
+
+            &>label {
+                color: rgba(0,0,0,.87) !important;
+            }
+            .tornado {
+                margin-top: 14px;
+            }
+            .prefix {
+                display: inline;
+                font-size: 1em;
+                padding-right: 9px;
+                color: rgba(0,0,0,.5);
+                &.active {
+                    color: rgba(0,0,0,.95) !important;
+                }
+            }
+            label {
+                &:not(.active) {
+                    color: rgba(0,0,0,.5);
+                }
+            }
+        }
+    }
+
+    button[type="submit"] {
+      margin-top: 10px;
+      float: right;
+    }
+
+    canvas#canvas_bar {
+        width: 400px !important;
+        height: 200px !important;
+    }
+
+    #canvas_line {
+        padding-top: 30px;
+    }
+
+    .ui.dimmer {
+        .ui.grid {
+            position: absolute;
+            top: 40%;
+            width: 50%;
+            left: 25%;
+
+            .ui.progress {
+                margin-bottom: 0;
+            }
+            button.ui.button {
+                margin-top: 15px;
+            }
+        }
+    }
+}
+
+canvas#canvas_line {
+    margin-top: 25px;
+    position: absolute;
+}

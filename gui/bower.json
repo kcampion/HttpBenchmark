@@ -1,0 +1,35 @@
+{
+    "name": "http-benchmark",
+    "version": "0.0.0",
+    "description": "",
+    "ignore": [
+        "**/.*",
+        "node_modules",
+        "bower_components",
+        "test",
+        "tests",
+        "client/lib"
+    ],
+    "dependencies": {
+        "angular": "~1.6.5",
+        "jquery": "~3.1",
+        "angular-ui-router": "~1.0.5",
+        "ngstorage": "~0.3.10",
+        "electangular": "develephant/electangular",
+        "semantic": "semantic-ui#^2.2.6",
+        "angular-chart.js": "^1.1.1",
+        "lodash": "^4.17.4"
+    },
+    "overrides": {
+        "electangular": {
+            "main": [
+                "electangular.js"
+            ]
+        },
+        "semantic": {
+            "main": [
+                "dist/semantic.min.css"
+            ]
+        }
+    }
+}

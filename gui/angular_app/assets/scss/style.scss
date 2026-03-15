@@ -1,0 +1,67 @@
+// out: ../css/style.css
+
+// Important: to have a cursor like a native application
+* {
+    cursor: default;
+}
+html {
+    //height:100%;
+
+    body {
+        // Important: to avoid the drag&drop
+        -webkit-user-select: none;
+        -webkit-app-region: no-drag;
+        -ms-overflow-style: scrollbar;
+        //-ms-overflow-style: scrollbar;
+        //-webkit-app-region:drag;
+        //background-color: #41444f;
+        //height:100%;
+        //margin-top: 20px;
+
+        // Important: to allow drag&drop on the top black nav
+        nav {
+            -webkit-app-region:drag;
+            -ms-overflow-style: scrollbar;
+        }
+
+        .width-full {
+            width:100%;
+        }
+        .height-full {
+            height:100%;
+        }
+        .hidden, .hide {
+          display: none;
+        }
+
+        .pt20 {
+            padding-top: 20px;
+        }
+
+        .container {
+            padding:20px;
+
+            p {
+                color:white;
+            }
+        }
+
+        .page-login, .page-signup {
+            h1 {
+                color:white;
+            }
+
+            form {
+                label {
+                    color:white;
+                }
+            }
+        }
+
+        form {
+            input[type=text]:focus {
+                border: 1px solid rgba(34,36,38,.15) !important;
+            }
+        }
+    }
+}

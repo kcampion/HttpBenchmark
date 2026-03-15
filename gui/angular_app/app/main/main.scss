@@ -1,0 +1,62 @@
+// out: ../../assets/css/app/main.css
+
+html body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #333333;
+  overflow-y: hidden;
+
+  padding-top: 40px; // Height of navbar
+  max-width: 835px;
+
+  .full-height {
+    height: 100%;
+  }
+
+  #view_content {
+    overflow-y: auto;
+    height: 100%;
+    padding: 20px;
+
+    .ui.grid {
+      margin: 0;
+
+      .wide.column {
+        padding: 0;
+
+        h4 {
+          margin-bottom: 17px;
+        }
+      }
+    }
+  }
+}
+
+// Overload Semantic-UI
+html body {
+  .ui.table {
+    color: inherit;
+  }
+
+  .ui.tiny.button {
+      font-size: .85714286rem !important;
+  }
+
+  button:hover {
+    cursor: pointer;
+  }
+
+  .ui.accordion .title:not(.ui) {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #333333;
+  }
+
+  @media only screen and (max-width: 767px) {
+    .ui.table:not(.unstackable) td:first-child, .ui.table:not(.unstackable) th:first-child {
+        font-weight: normal;
+    }
+  }
+}
